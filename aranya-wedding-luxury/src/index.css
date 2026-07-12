@@ -1,0 +1,925 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================================================
+   ARANYA — LUXURY WEDDING STUDIO
+   Design tokens (mirrors tailwind.config.js):
+   ink #0B0B0C | ivory #F5F0E6 | champagne #C9A66B
+   maroon #4A1416 | blush #E8D5C4 | smoke #1A1917
+   Display: Cormorant Garamond · Body/Utility: Manrope
+   =========================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis takes over smooth scrolling */
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  background-color: #0b0b0c;
+  color: #f5f0e6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #c9a66b;
+  color: #0b0b0c;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0b0c;
+}
+::-webkit-scrollbar-thumb {
+  background: #4a1416;
+  border-radius: 0;
+}
+
+/* Focus visibility (accessibility floor) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 1px solid #c9a66b;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===========================================================
+   TYPOGRAPHY UTILITIES
+   =========================================================== */
+
+.display-font {
+  font-family: "Cormorant Garamond", serif;
+}
+
+.eyebrow {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #c9a66b;
+  font-weight: 600;
+}
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 166, 107, 0.6),
+    transparent
+  );
+}
+
+.hairline-solid {
+  height: 1px;
+  background: rgba(201, 166, 107, 0.35);
+}
+
+/* ===========================================================
+   SIGNATURE ELEMENT — THE VEIL REVEAL
+   A clip-path mask that lifts like a bridal veil, used on hero
+   media and section image reveals. This is the one motif that
+   repeats across the site.
+   =========================================================== */
+
+.veil-mask {
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+  transition: clip-path 1.6s cubic-bezier(0.65, 0, 0.08, 1);
+}
+.veil-mask.veil-lifted {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.veil-curtain {
+  position: absolute;
+  inset: 0;
+  background: #0b0b0c;
+  transform-origin: top;
+  transform: scaleY(1);
+  transition: transform 1.4s cubic-bezier(0.65, 0, 0.08, 1);
+  z-index: 5;
+  pointer-events: none;
+}
+.veil-curtain.veil-open {
+  transform: scaleY(0);
+}
+
+/* ===========================================================
+   LOADER
+   =========================================================== */
+
+.loader-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #0b0b0c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 0.9s ease,
+    visibility 0.9s ease;
+}
+.loader-screen.loader-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-mark {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: 0.18em;
+  color: #f5f0e6;
+  position: relative;
+  overflow: hidden;
+}
+
+.loader-bar {
+  width: 220px;
+  height: 1px;
+  background: rgba(245, 240, 230, 0.15);
+  margin-top: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.loader-bar-fill {
+  position: absolute;
+  inset: 0;
+  background: #c9a66b;
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: loaderFill 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes loaderFill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ===========================================================
+   CUSTOM CURSOR
+   =========================================================== */
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c9a66b;
+  pointer-events: none;
+  z-index: 999;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.35s cubic-bezier(0.65, 0, 0.35, 1),
+    height 0.35s cubic-bezier(0.65, 0, 0.35, 1),
+    background-color 0.35s ease;
+  will-change: transform;
+}
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(201, 166, 107, 0.7);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 998;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.4s cubic-bezier(0.65, 0, 0.35, 1),
+    height 0.4s cubic-bezier(0.65, 0, 0.35, 1),
+    border-color 0.4s ease,
+    opacity 0.4s ease;
+  will-change: transform;
+}
+.cursor-hovering.custom-cursor {
+  width: 6px;
+  height: 6px;
+}
+.cursor-hovering.custom-cursor-ring {
+  width: 72px;
+  height: 72px;
+  border-color: #f5f0e6;
+}
+
+@media (hover: none) {
+  .custom-cursor,
+  .custom-cursor-ring {
+    display: none;
+  }
+}
+
+/* ===========================================================
+   SCROLL PROGRESS BAR
+   =========================================================== */
+
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 150;
+  background: transparent;
+}
+.scroll-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4a1416, #c9a66b);
+  transform-origin: left;
+  will-change: transform;
+}
+
+/* ===========================================================
+   MAGNETIC BUTTONS
+   =========================================================== */
+
+.btn-magnetic {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.05rem 2.4rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(245, 240, 230, 0.5);
+  background: transparent;
+  color: #f5f0e6;
+  overflow: hidden;
+  transition:
+    border-color 0.5s ease,
+    color 0.6s ease;
+  isolation: isolate;
+}
+.btn-magnetic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f5f0e6;
+  transform: translateY(101%);
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+  z-index: -1;
+}
+.btn-magnetic:hover {
+  color: #0b0b0c;
+  border-color: #f5f0e6;
+}
+.btn-magnetic:hover::before {
+  transform: translateY(0);
+}
+
+.btn-solid {
+  background: #c9a66b;
+  color: #0b0b0c;
+  border-color: #c9a66b;
+}
+.btn-solid::before {
+  background: #f5f0e6;
+}
+.btn-solid:hover {
+  color: #0b0b0c;
+}
+
+/* ===========================================================
+   IMAGE REVEAL / HOVER DISTORTION
+   =========================================================== */
+
+.img-frame {
+  position: relative;
+  overflow: hidden;
+}
+.img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.08);
+  transition:
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.8s ease;
+  filter: saturate(0.92) brightness(0.96);
+}
+.img-frame:hover img {
+  transform: scale(1.16) rotate(0.3deg);
+  filter: saturate(1.05) brightness(1.02);
+}
+
+.img-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 11, 12, 0) 55%,
+    rgba(11, 11, 12, 0.65) 100%
+  );
+  pointer-events: none;
+}
+
+/* ===========================================================
+   GLASS PANEL (used sparingly — nav on scroll, booking card)
+   =========================================================== */
+
+.glass-panel {
+  background: rgba(11, 11, 12, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(245, 240, 230, 0.08);
+}
+
+/* ===========================================================
+   MARQUEE (Instagram / brand strip)
+   =========================================================== */
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ===========================================================
+   FORM FIELDS
+   =========================================================== */
+
+.field-group {
+  position: relative;
+}
+.field-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(245, 240, 230, 0.3);
+  padding: 0.85rem 0.1rem;
+  color: #f5f0e6;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.95rem;
+  transition: border-color 0.4s ease;
+}
+.field-input:focus {
+  border-color: #c9a66b;
+  outline: none;
+}
+.field-label {
+  position: absolute;
+  left: 0.1rem;
+  top: 0.85rem;
+  font-size: 0.95rem;
+  color: rgba(245, 240, 230, 0.5);
+  pointer-events: none;
+  transition:
+    transform 0.35s cubic-bezier(0.65, 0, 0.35, 1),
+    font-size 0.35s ease,
+    color 0.35s ease;
+}
+.field-input:focus + .field-label,
+.field-input.filled + .field-label {
+  transform: translateY(-1.4rem);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: #c9a66b;
+}
+
+/* ===========================================================
+   ACCORDION (FAQ)
+   =========================================================== */
+
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.accordion-panel.open {
+  grid-template-rows: 1fr;
+}
+.accordion-panel > div {
+  overflow: hidden;
+}
+
+/* ===========================================================
+   FLOATING ACTION BUTTONS
+   =========================================================== */
+
+.fab {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.fab:hover {
+  transform: scale(1.08) translateY(-2px);
+}
+.fab-ping {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: fabPing 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes fabPing {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* ===========================================================
+   COUNTERS / DIVIDERS
+   =========================================================== */
+
+.count-figure {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.diamond-divider {
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: #c9a66b;
+}
+
+/* Utility: crop text with a rising mask (used with Framer Motion) */
+.reveal-clip {
+  overflow: hidden;
+}
+
+/* ===========================================================
+   MOBILE RESPONSIVENESS ADDITIONS
+   ARANYA — Luxury Wedding Studio
+   Added only (no existing styles changed)
+   =========================================================== */
+
+/* Tablets and below */
+@media (max-width: 1024px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .loader-mark {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+  }
+
+  .btn-magnetic {
+    padding: 0.9rem 1.8rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+  }
+
+  .glass-panel {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .img-frame img {
+    transform: scale(1.04);
+  }
+
+  .img-frame:hover img {
+    transform: scale(1.08);
+  }
+
+  .custom-cursor,
+  .custom-cursor-ring {
+    display: none;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  /* Typography scaling */
+  .display-font {
+    line-height: 1.05;
+  }
+
+  .eyebrow {
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+  }
+
+  .hairline {
+    width: 100%;
+  }
+
+  /* Loader */
+  .loader-mark {
+    font-size: clamp(2rem, 12vw, 3rem);
+    letter-spacing: 0.12em;
+  }
+
+  .loader-bar {
+    width: 160px;
+    margin-top: 20px;
+  }
+
+  /* Buttons */
+  .btn-magnetic {
+    width: 100%;
+    padding: 1rem 1.4rem;
+    letter-spacing: 0.18em;
+  }
+
+  /* Image behavior */
+  .img-frame img {
+    transform: scale(1.02);
+    transition-duration: 0.8s;
+  }
+
+  .img-frame:hover img {
+    transform: scale(1.06);
+  }
+
+  /* Glass panels */
+  .glass-panel {
+    background: rgba(11, 11, 12, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  /* Marquee speed adjustment */
+  .marquee-track {
+    animation-duration: 22s;
+  }
+
+  /* Forms */
+  .field-input {
+    font-size: 0.9rem;
+    padding: 0.75rem 0.1rem;
+  }
+
+  .field-label {
+    font-size: 0.85rem;
+  }
+
+  /* Accordion */
+  .accordion-panel {
+    transition-duration: 0.45s;
+  }
+
+  /* Floating buttons */
+  .fab {
+    width: 48px;
+    height: 48px;
+  }
+
+  /* Scroll bar */
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .btn-magnetic {
+    font-size: 0.62rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .loader-mark {
+    letter-spacing: 0.08em;
+  }
+
+  .fab {
+    width: 44px;
+    height: 44px;
+  }
+
+  .diamond-divider {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* Landscape mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .loader-screen {
+    padding: 1rem;
+  }
+
+  .loader-mark {
+    font-size: 2rem;
+  }
+}
+
+/* Accessibility: reduce hover animations on touch screens */
+@media (hover: none) {
+  .img-frame:hover img {
+    transform: scale(1.04);
+    filter: saturate(0.92) brightness(0.96);
+  }
+
+  .btn-magnetic:hover::before {
+    transform: translateY(101%);
+  }
+
+  .btn-magnetic:hover {
+    color: #f5f0e6;
+  }
+}
+
+/* Mobile Responsive Scroll Progress */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.scroll-progress-fill {
+  height: 100%;
+  will-change: transform;
+}
+
+@media (max-width: 768px) {
+  .scroll-progress-track {
+    height: 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .scroll-progress-track {
+    height: 2px;
+  }
+}
+
+/* ===========================================================
+   EXTRA RESPONSIVE FIXES
+   Paste below your existing CSS
+=========================================================== */
+
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+span {
+  overflow-wrap: break-word;
+}
+
+/* ===========================
+   Tablet
+=========================== */
+
+@media (max-width: 1024px) {
+  section {
+    overflow: hidden;
+  }
+
+  .glass-panel {
+    border-radius: 18px;
+  }
+
+  .btn-magnetic,
+  .btn-solid {
+    min-height: 52px;
+  }
+
+  .display-font {
+    word-break: break-word;
+  }
+}
+
+/* ===========================
+   Mobile
+=========================== */
+
+@media (max-width: 768px) {
+  section {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .display-font {
+    line-height: 1.08;
+  }
+
+  .count-figure {
+    font-size: 2.4rem !important;
+  }
+
+  .glass-panel {
+    padding: 1.5rem !important;
+  }
+
+  .img-frame {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .img-frame img {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .grid {
+    gap: 1.5rem;
+  }
+
+  .grid-cols-7 {
+    gap: 0.35rem;
+  }
+
+  .grid-cols-3 {
+    gap: 0.6rem;
+  }
+
+  .columns-2 {
+    columns: 1 !important;
+  }
+
+  .btn-magnetic,
+  .btn-solid {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .fab {
+    width: 52px;
+    height: 52px;
+  }
+
+  .field-input,
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  .loader-bar {
+    width: min(180px, 60vw);
+  }
+
+  .marquee-track {
+    animation-duration: 28s;
+  }
+
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ===========================
+   Small Phones
+=========================== */
+
+@media (max-width: 480px) {
+  .display-font {
+    line-height: 1.05;
+  }
+
+  .eyebrow {
+    letter-spacing: 0.18em;
+  }
+
+  .count-figure {
+    font-size: 2rem !important;
+  }
+
+  .glass-panel {
+    padding: 1.25rem !important;
+  }
+
+  .btn-magnetic,
+  .btn-solid {
+    padding: 0.9rem 1rem;
+    font-size: 0.65rem;
+  }
+
+  .fab {
+    width: 48px;
+    height: 48px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    word-break: break-word;
+  }
+}
+
+/* ===========================
+   Landscape Mobile
+=========================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .loader-screen {
+    padding: 1rem;
+  }
+
+  .loader-mark {
+    font-size: 2rem;
+  }
+}
+
+/* ===========================
+   Touch Devices
+=========================== */
+
+@media (hover: none) {
+  .btn-magnetic:active,
+  .btn-solid:active {
+    transform: scale(0.97);
+  }
+
+  .img-frame:active img {
+    transform: scale(1.03);
+  }
+
+  .custom-cursor,
+  .custom-cursor-ring {
+    display: none !important;
+  }
+}
